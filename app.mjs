@@ -36,12 +36,16 @@ function analyze({items}) {
     batch.max_temperature_c = Math.min(batch.max_temperature_c, maximum);
     batch.items.push(id);
   }
-  return {batches: [...batches.values()], separate, review};
+  const missing_counts = {};
+  for (const row of review) {
+    for (const field of row.missing) missing_counts[field] = (missing_counts[field] ?? 0) + 1;
+  }
+  return {missing_counts, batches: [...batches.values()], separate, review};
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2

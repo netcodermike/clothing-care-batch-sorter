@@ -19,3 +19,7 @@ Transcribe each garment label and choose a color group, including separate group
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `missing_counts`
+
+Count how many garment records need each missing care detail before sorting. JSON input supports UTF-8 with or without a byte order mark.
